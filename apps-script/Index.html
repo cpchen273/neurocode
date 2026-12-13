@@ -1,0 +1,158 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>NeuroCode · Stroke review v1.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#192e45;font:16px/1.55 "Segoe UI",Arial,sans-serif}header,.line,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#122740;color:white;padding:16px 2.4%}strong{font-weight:650}.logo{font-size:22px;letter-spacing:-.6px}svg{vertical-align:middle}header span{border-left:1px solid #52657a;padding-left:16px;margin-left:6px;color:#d2dfe9}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #ccd7e0;border-radius:7px;background:white;padding:9px 12px;max-width:100%}button,select{cursor:pointer;font-weight:600;font-size:14px}button:hover{filter:brightness(.94)}button:disabled{opacity:.45;cursor:default}.primary{background:#087a74;color:white;border-color:#087a74}header button{background:#223b54;border-color:#53687d}header .primary{background:#65e0ca;color:#0d3540}.push{margin-left:auto}main{margin:0 auto;padding:22px 2.4%;max-width:1750px}h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:-.6px}h2{font-size:18px}small,.meta,footer{font-size:13px;color:#586e83}progress{accent-color:#087a74;width:190px;height:12px}nav{margin-bottom:18px}.grid{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(315px,28%);gap:16px}section,dialog{background:white;border:1px solid #dae3eb;border-radius:12px;box-shadow:0 2px 4px #17355105;min-width:0}section{height:calc(100dvh - 205px);min-height:560px;display:flex;flex-direction:column;overflow:auto}.pad{padding:20px}.border{border-bottom:1px solid #e2e9ee}input,textarea,select{width:100%}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M2 2L7 7L12 2' fill='none' stroke='%23556b80' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:32px}#queue{overflow:auto;flex:1;padding:7px}.item{display:block;text-align:left;width:100%;background:white;border:1px solid transparent;padding:12px;margin-bottom:4px}.item.active{background:#e7f7f5;border-color:#9bd6ce;color:#075d59}.item small{display:block;font-weight:400;margin-top:4px}.pill{display:inline-block;background:#edf2f7;color:#465e75;border-radius:5px;font-size:13px;font-weight:600;padding:3px 8px}.gold{background:#fff0cf;color:#875312}.green{background:#dcf6ec;color:#146751}article{padding:22px 26px;overflow:auto;flex:1;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;color:#2c4055}article b{display:block;font-size:13px;color:#14756e;letter-spacing:1.25px;margin:0 0 6px;text-transform:uppercase}article p{margin-bottom:24px}.bottom{margin-top:auto;padding:16px 20px;border-top:1px solid #e2e9ee}label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}textarea{resize:vertical;font-size:15px}#form{flex:1}footer{margin-top:14px}a{color:#096e69}dialog{width:470px;padding:26px;color:inherit}dialog::backdrop{background:#10263e66}dialog p{margin:14px 0}#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#122740;color:white;border-radius:8px;padding:12px 20px;z-index:5}#save{font-size:13px}#codes{font-family:monospace;text-transform:uppercase}button:focus-visible,input:focus,select:focus,textarea:focus{outline:2px solid #13968a;outline-offset:1px}
+@media(max-width:1020px){.grid{grid-template-columns:1fr 340px}.grid section:first-child{grid-column:1/-1;height:auto;min-height:0}.grid section:first-child .pad{display:flex;gap:10px;align-items:center;padding:10px}.grid section:first-child .pad>*{margin:0!important;flex:1}#queue{display:flex;flex:auto}.item{min-width:175px;width:auto}section{height:auto;min-height:0}article{max-height:65vh}}@media(max-width:740px){.grid{display:block}section{margin-bottom:12px}header span,progress{display:none}header{gap:6px}button{padding:8px}nav .push{margin:0}#queue{max-height:100px}.pad{padding:15px}main{padding:14px}}
+</style>
+<style>
+#find{flex:1;min-width:100px}#hits{font-variant-numeric:tabular-nums}mark{background:#fff0a0}mark.on{background:#ffb654}#matches{max-height:205px;overflow:auto}#matches button,.chosen{width:100%;text-align:left;padding:9px 10px;margin-top:5px;font-size:14px;font-weight:400;line-height:1.4}#matches button:hover,.chosen{background:#ebf8f6;border-radius:6px}#matches strong,.chosen strong{display:block;color:#006859}.chosen button{float:right;padding:0 7px;font-size:18px}fieldset{border:0;margin:0;padding:0;min-width:0}fieldset[disabled]{opacity:.65}#reviewEvidence{min-height:85px}#codes{text-transform:none;font-family:inherit}#queue{position:relative}#queue .item span{float:right}#form{padding-top:0}#form label{margin-top:12px}#queue .item{font-size:15px}#save{color:#09685d}#error{color:#a12c21}header button{font-size:14px}section{min-height:610px;height:calc(100dvh - 212px)}.pad{padding:16px 18px}dialog input{margin-bottom:10px}#reader{gap:6px;margin-top:14px}#reader button{padding:8px 10px}#bodytext{white-space:pre-wrap}#access{margin-top:10px;width:100%}#access[hidden]{display:none}#tip{display:block;margin-top:6px}#notes{font-family:inherit}#queue .active{border-left:4px solid #09867d}#count{font-size:14px}#meter{height:14px}#toast{pointer-events:none}@media(max-width:1020px){section{height:auto;min-height:0}}
+</style>
+<body><div id="gate" style="max-width:510px;margin:10vh auto;background:white;padding:30px;border-radius:14px"><h1>NeuroCode · Verify this session</h1><p>Copy the pairing code from the NeuroCode tab where you started sign-in.</p><input id="pair" type="password" autocomplete="off" aria-label="Temporary pairing code"><button id="enter" class="primary">Open review</button><p id="problem" role="status"></p></div><div id="app" hidden>
+<header><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#70e6d1" stroke-width="2.3" stroke-linecap="round"><rect x="2" y="2" width="32" height="32" rx="10"/><path d="M7 18h6l3-9 5 18 3-9h5"/></svg><strong class=logo>NeuroCode</strong><span>Stroke coding review</span><div class=push></div><button id=restore>Restore JSON</button><button id=backup>Backup JSON</button><button id=exit>Sign out</button><button class=primary id=exp>Export CSV</button></header>
+<main><nav><h1>PARROT stroke review</h1><span class="pill green">ICD-10-CM · 2026</span><div class=push></div><strong id=count></strong><progress id=meter max=134 value=0></progress></nav>
+<div id="uiError" hidden role="alert" style="background:#ffe6df;color:#822914;padding:12px;font-weight:600"></div><div class=grid><section><div class="pad border"><h2>Report queue</h2><input style="margin:14px 0 8px" id=search type=search placeholder="Stroke ID or PARROT no." aria-label="Search IDs"><select id=filter aria-label="Filter by status"><option>All reports</option><option>Pending</option><option>Draft</option><option>Flagged</option><option>Completed</option></select></div><div id=queue></div></section>
+<section><div class="pad border"><div class=line><h2 id=rid></h2><span id=status class="pill push"></span></div><div id=meta class=meta></div><div class=line id=reader><input type=search id=find placeholder="Search within report" aria-label="Search within report"><small id=hits></small><button id=up aria-label="Previous match">↑</button><button id=down aria-label="Next match">↓</button></div></div><article id=bodytext></article><div class="bottom line"><button id=prev>Previous</button><small class=push id=pos></small><button class=push id=next>Next</button></div></section>
+<section><div class="pad border"><div class=line><h2>Annotation</h2><span class=push role="status" id=save></span></div><label for=reviewer>Reviewer</label><strong id=reviewer></strong> <button id=retry hidden>Retry</button><button id=clear hidden>Clear pending</button></div>
+<div class=pad id=form><fieldset id=fields><label for=decision>Report assessment</label><select id=decision><option value="">Select assessment</option><option>Acute stroke</option><option>Old stroke</option><option>No stroke</option><option>Insufficient evidence</option></select>
+<label for=codes>Diagnosis codes <span id=num></span></label><input id=codes placeholder="Search code or diagnosis" autocomplete=off><div id=matches></div><div id=chosen></div><small id=tip></small>
+<label for="reviewEvidence">Evidence or notes</label></fieldset></div><div class="bottom line"><button id=flag>Flag for review</button><button style="flex:1" class=primary id=done>Complete & next</button></div></section></div>
+<footer>Cloud review v1.1 · Fictional reports · Back up before changing devices.<a href="https://github.com/PARROT-reports/PARROT_v1.0/" target=_blank>PARROT v1.0 contributors</a> · English subset, labels removed · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target=_blank>CC BY-NC-SA 4.0</a><button id=help class=push>Instructions</button></footer></main>
+<dialog id=dlg><form id=login autocomplete=off><h2 id=prompt></h2><p id=details></p><input id=pw type=password autocomplete=new-password required minlength=6 placeholder="Passphrase (6+ characters)" aria-label=Passphrase><input id=again type=password autocomplete=new-password placeholder="Confirm passphrase" aria-label="Confirm passphrase"><p id=error role=alert></p><div class=line><button type=button id=cancel>Cancel</button><button id=submit class="primary push">Unlock</button></div></form></dialog>
+<div id=toast hidden role=status></div><input type=file hidden id=file accept=".json">
+</div><script>
+let id,rows=[],dict={},owner='',answers={},current=0,visible=[],chosen=[],hit=0,key=true,timer;
+let todo={},flight=[],busy=false,stopped=false,delay,retry,backupKey,slot,seq=0,waiting=false;
+const $=id=>document.getElementById(id),pad=i=>String(i).padStart(3,'0'),state=i=>answers[i]?.status||'Pending';
+// Create and retain the same element throughout the review session.
+const evidence=document.createElement('textarea');
+Object.assign(evidence,{id:'reviewEvidence',maxLength:10000,rows:4,autocomplete:'off',placeholder:'Quote findings or explain uncertainty.'});
+$('fields').appendChild(evidence);
+let bound=null;
+function blockReview(){
+ bound=null;
+ $('uiError').textContent='Review stopped. Report and annotation could not be matched. Do not continue. Back up prior edits and reopen the original study link.';
+ $('uiError').hidden=false;
+ document.querySelector('.grid').inert=true;
+ $('restore').disabled=true;
+ $('fields').disabled=$('done').disabled=$('flag').disabled=true;
+}
+function aligned(){
+ const r=rows[current],active=$('queue').querySelector('.active');
+ return bound===r && r && r.id===current+1 && evidence.parentNode===$('fields') &&
+ $('rid').textContent==='Stroke ID '+pad(r.id) &&
+ $('meta').textContent.startsWith('PARROT #'+r.no+'  ·') &&
+ $('fields').dataset.report===r.id+':'+r.no &&
+ (active ? active.dataset.stroke===String(r.id) : !visible.includes(current));
+}
+const rpc=(name,...args)=>new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[name](...args));
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+function dirty(){return busy||flight.length||Object.keys(todo).length}
+function label(s){$('save').textContent=s;$('retry').hidden=!dirty()||busy}
+function snapshot(){return {format:'NC134-local2',reviewer:owner,current,answers,reportNumbers:rows.map(r=>r.no)}}
+async function persist(){
+ const n=++seq;
+ try{
+ if(!dirty()){localStorage.removeItem(slot);return}
+ const iv=crypto.getRandomValues(new Uint8Array(12)),bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},backupKey,new TextEncoder().encode(JSON.stringify({todo,flight,current})));
+ if(seq===n)localStorage.setItem(slot,JSON.stringify([Array.from(iv),Array.from(new Uint8Array(bytes))]))
+ }catch{if(dirty())label('Local cache unavailable · back up')}
+}
+async function resume(){
+ let raw;try{raw=localStorage.getItem(slot)}catch{return}
+ if(!raw)return;
+ try{
+ const [iv,c]=JSON.parse(raw),b=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(iv)},backupKey,new Uint8Array(c))));
+ if(!confirm('Recover unsynced edits from this browser? Cancel leaves the review closed.'))throw Error('Recovery cancelled. Use the study link to try again.');
+ todo=b.todo;flight=b.flight;current=b.current;
+ for(let x of [...flight,...Object.values(todo)])answers[x.i]={...x}
+ }catch(e){throw Error('Local recovery paused. Reopen the study link in the same browser or contact the owner.')}
+}
+async function start(){
+ let secret=$('pair').value.trim();if(!/^[a-f0-9]{64}$/.test(secret)){$('problem').textContent='Copy the pairing code from the original NeuroCode tab.';return}
+ $('enter').disabled=true;$('problem').textContent='Opening your review…';
+ try{
+ const d=await rpc('begin','<?= ticket ?>',secret);
+ ({id,rows,dict,answers,current,role:owner}=d);
+ slot='nc-cloud-'+d.cacheId;
+ backupKey=await crypto.subtle.importKey('raw',new Uint8Array(d.cacheKey),'AES-GCM',false,['encrypt','decrypt']);
+ await resume();
+ $('pair').value='';$('gate').hidden=true;$('app').hidden=false;$('reviewer').textContent=owner;
+ if(!render())return;if(dirty())flush();else label('Synced')
+ }catch(e){$('problem').textContent=String(e.message).includes('recovery')?e.message:'Check your pairing code or reopen the study link to sign in again.';$('enter').disabled=false}
+}
+$('enter').onclick=start;$('pair').onkeydown=e=>{if(e.key==='Enter')start()};
+function stage(i){let a=answers[i];todo[i]={...a,i,no:rows[i].no,rev:a.rev||0,req:uid()}}
+function write(status='Draft'){
+ if(!aligned()){blockReview();return false}
+ const a=answers[current];answers[current]={status,assessment:$('decision').value,codes:[...chosen],notes:evidence.value,updated:new Date().toISOString(),rev:a?.rev||0};
+ stage(current);queue();persist();label(stopped?'Sync paused · export backup':'Pending sync');clearTimeout(delay);delay=setTimeout(flush,2000);return true
+}
+async function flush(){
+ clearTimeout(delay);clearTimeout(retry);
+ if(busy||stopped||!dirty())return;
+ if(!navigator.onLine){label('Offline · sync pending');return}
+ if(!flight.length){flight=Object.values(todo);todo={}}
+ busy=true;label('Saving…');persist();
+ try{
+ const result=await rpc('commit',id,flight);
+ for(const r of result){let a=answers[r.i];a.rev=r.rev;if(todo[r.i])todo[r.i].rev=r.rev;else a.updated=r.updated}
+ flight=[];busy=false;await persist();
+ if(dirty())return flush();
+ label('Saved to cloud')
+ }catch(e){
+ busy=false;const s=String(e.message);
+ stopped=/CONFLICT|SESSION_EXPIRED|INVALID_DATA|Access denied/.test(s);
+ label(stopped?'Sync paused · back up':'Sync failed · retrying in 12 s');
+ if(stopped){$('retry').hidden=true;alert('Save paused. Export JSON before leaving. '+(s.includes('CONFLICT')?'Another tab or device changed this record. Compare your backup with the cloud copy before restoring. Use Clear pending after backing up, then sign in again.':'Sign in again through the study link. If this repeats, contact the owner.'));$('clear').hidden=false}
+ else retry=setTimeout(flush,12000)
+ }
+}
+$('retry').onclick=()=>flush();window.addEventListener('online',flush);
+$('clear').onclick=()=>{if(confirm('Have you downloaded your backup? This discards unsynced browser edits and closes the review. Cloud data stays unchanged.')){seq++;localStorage.removeItem(slot);flight=[];todo={};closeReview()}};
+window.onbeforeunload=e=>{if(dirty()){e.preventDefault();e.returnValue=true}};
+async function closeReview(){if(dirty())return toast('Wait for sync or export a backup.');$('app').hidden=true;try{await rpc('logout',id)}finally{document.body.textContent='Review closed. Reopen the original study link to sign in.';id=null;answers={};rows=[]}}
+$('exit').onclick=closeReview;
+$('backup').onclick=()=>download('json',JSON.stringify(snapshot()));
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ try{
+ if(dirty())return toast('Wait until all edits have synced.');
+ const b=JSON.parse(await $('file').files[0].text());
+ if(b.format!=='NC134-local2'||b.reviewer!==owner||JSON.stringify(b.reportNumbers)!==JSON.stringify(rows.map(r=>r.no))||!Number.isInteger(b.current)||!rows[b.current])throw Error();
+ let entries=Object.entries(b.answers);
+ if(!entries.length||entries.some(([i,a])=>String(+i)!==i||!rows[i]||!Array.isArray(a.codes)||a.codes.some(c=>!Object.hasOwn(dict,c))||a.codes.length>3||new Set(a.codes).size!==a.codes.length||typeof a.notes!=='string'||a.notes.length>10000||!['Draft','Flagged','Completed'].includes(a.status)||!['','Acute stroke','Old stroke','No stroke','Insufficient evidence'].includes(a.assessment)||(a.assessment!=='Acute stroke'&&a.codes.length)||(a.status==='Completed'&&(!a.assessment||(a.assessment==='Acute stroke'&&!a.codes.length)))))throw Error();
+ if(dirty()||!confirm('Overwrite '+entries.length+' matching cloud records with this backup for '+owner+'? Other records stay unchanged.'))return;
+ for(let [i,a] of entries){answers[i]={assessment:a.assessment,codes:a.codes,notes:a.notes,status:a.status,updated:new Date().toISOString(),rev:answers[i]?.rev||0};stage(+i)}
+ current=b.current;if(!render())return;persist();flush()
+ }catch{toast('Invalid backup. Check reviewer, dataset and code list.')}finally{$('file').value=''}
+};
+$('help').onclick=()=>alert('For mixed acute and old findings, code only acute stroke. Select 1–3 diagnoses for Acute stroke and none otherwise. Drafts sync after two seconds. Wait for Saved to cloud before leaving. Use one tab. JSON backup and CSV are readable files. Keep them private. Restore overwrites matching entries only.');
+
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3800)}
+function node(tag,t){let e=document.createElement(tag);e.textContent=t;return e}
+function queue(){let n=Object.values(answers).filter(a=>a.status==='Completed').length;$('count').textContent=key?n+' / 134 completed':'134 reports';$('meter').value=n;let q=$('queue');q.replaceChildren();visible=[];rows.forEach((r,i)=>{let f=$('search').value.trim().replace(/^#/,'');if(!pad(r.id).includes(f)&&!String(r.no).includes(f)||$('filter').selectedIndex&&state(i)!==$ ('filter').value)return;visible.push(i);let b=node('button','');b.className='item'+(i===current?' active':'');b.append(node('span',r.mod),node('strong','Stroke '+pad(r.id)),node('small','PARROT #'+r.no+(key?' · '+state(i):'')));b.dataset.stroke=String(r.id);b.onclick=()=>go(i);q.append(b)});if(!visible.length)q.textContent='No matching reports';let j=visible.indexOf(current);$('prev').disabled=j<1;$('next').disabled=!visible.length||j===visible.length-1;$('pos').textContent=j<0?'Outside filter':(j+1)+' of '+visible.length;$('status').textContent=key?state(current):'Blinded';$('status').className='pill push '+({Completed:'green',Flagged:'gold'}[state(current)]||'');$('flag').textContent=state(current)==='Flagged'?'Unflag':'Flag for review'}
+function report(){let box=$('bodytext'),t=rows[current].text,f=$('find').value.trim();box.replaceChildren();box.scrollTop=0;hit=0;if(!f)box.textContent=t;else{let p=0;for(let m of t.matchAll(new RegExp(f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'))){box.append(t.slice(p,m.index),node('mark',m[0]));p=m.index+m[0].length}box.append(t.slice(p))}highlight(0)}
+function highlight(d){let box=$('bodytext'),all=box.querySelectorAll('mark'),n=all.length;$('up').disabled=$('down').disabled=!n;if(n){hit=(hit+d+n)%n;all.forEach((e,i)=>e.classList.toggle('on',i===hit));box.scrollTop+=all[hit].getBoundingClientRect().top-box.getBoundingClientRect().top-80}$('hits').textContent=n?(hit+1)+'/'+n:$('find').value?'0/0':''}
+$('find').oninput=report;$('up').onclick=()=>highlight(-1);$('down').onclick=()=>highlight(1);$('find').onkeydown=e=>{if(e.key==='Enter')highlight(e.shiftKey?-1:1)};
+function render(){
+ bound=null;
+ try{
+ let r=rows[current],a=answers[current]||{};$('rid').textContent='Stroke ID '+pad(r.id);$('meta').textContent='PARROT #'+r.no+'  ·  '+r.mod+'  ·  English translation';$('find').value='';report();$('decision').value=a.assessment||'';evidence.value=a.notes||'';chosen=[...(a.codes||[])];$('codes').value='';chips();queue();let q=$('queue'),b=q.querySelector('.active');if(b){if(b.offsetTop<q.scrollTop||b.offsetTop+b.offsetHeight>q.scrollTop+q.clientHeight)q.scrollTop=b.offsetTop-8}
+ $('fields').dataset.report=r.id+':'+r.no;
+ bound=r;
+ if(!aligned())throw Error('Report binding mismatch');
+ return true
+ }catch(e){console.error('Rendering failed',e);blockReview();return false}
+}
+function go(i){if(i==null)return;current=i;if(render()&&dirty())flush()}
+$('search').oninput=$('filter').onchange=queue;$('prev').onclick=()=>go(visible[visible.indexOf(current)-1]);$('next').onclick=()=>go(visible[visible.indexOf(current)+1]);
+const acute=()=>$('decision').value==='Acute stroke';
+function chips(){let box=$('chosen');box.replaceChildren();$('num').textContent='('+chosen.length+'/3)';$('codes').disabled=!acute()||chosen.length===3;$('tip').textContent=!acute()?'Codes are available for acute stroke only.':chosen.length===3?'Maximum of three codes selected.':'Select 1–3 codes supported by the report.';for(let c of chosen){let d=node('div',''),b=node('button','×');b.setAttribute('aria-label','Remove '+c);b.onclick=()=>{chosen=chosen.filter(x=>x!==c);chips();write()};d.className='chosen';d.append(b,node('strong',c),dict[c]);box.append(d)}$('matches').replaceChildren()}
+function suggest(){let box=$('matches'),f=$('codes').value.trim().toLowerCase().replaceAll('.','');box.replaceChildren();if(!f||!acute()||chosen.length>=3)return;for(let [c,v] of Object.entries(dict)){if(chosen.includes(c)||!f.split(/\s+/).every(w=>(c.replace('.','')+' '+v).toLowerCase().includes(w)))continue;let b=node('button','');b.append(node('strong',c),v);b.onclick=()=>{chosen.push(c);$('codes').value='';chips();write();if(chosen.length<3)$('codes').focus()};box.append(b)}if(!box.childElementCount)box.textContent='No additional matches';box.scrollTop=0}
+$('codes').oninput=suggest;$('codes').onkeydown=e=>{if(e.key==='Enter')$('matches').querySelector('button')?.click();if(e.key==='Escape'){$('codes').value='';suggest()}};
+$('decision').onchange=()=>{if(!acute()&&chosen.length){if(!confirm('Changing assessment removes all selected codes. Continue?')){$('decision').value='Acute stroke';return}chosen=[]}$('codes').value='';chips();write()};evidence.oninput=()=>write();$('flag').onclick=()=>write(state(current)==='Flagged'?'Draft':'Flagged');
+$('done').onclick=async()=>{if(waiting)return;if(!$('decision').value)return toast('Select an assessment.');if(acute()&&!chosen.length)return toast('Select at least one code from the list.');if($('codes').value.trim())return toast('Select a search result or clear the search.');let old=visible.filter(i=>i!==current&&state(i)!=='Completed');if(!write('Completed'))return;waiting=true;let before=current;try{while(dirty()&&!stopped&&navigator.onLine){if(busy){await new Promise(r=>setTimeout(r,150));continue}await flush();if(flight.length&&!busy)break}}finally{waiting=false}if(current!==before||dirty()||state(current)!=='Completed')return;let j=old.find(i=>i>current)??old[0];if(j!=null)go(j);else toast('Review complete for this view. Check your filters before exporting.')};
+function download(ext,txt){let a=node('a','');a.href=URL.createObjectURL(new Blob([txt],{type:ext==='csv'?'text/csv;charset=utf-8':'application/json'}));a.download='NeuroCode-134-'+owner.replace(' ','-')+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('exp').onclick=()=>{let out=[['stroke_id','original_no','reviewer','assessment','icd_code_1','icd_code_2','icd_code_3','notes','status','updated_at_utc']];rows.forEach((r,i)=>{let a=answers[i]||{},c=a.codes||[];out.push([r.id,r.no,owner,a.assessment,c[0],c[1],c[2],a.notes,state(i),a.updated])});download('csv','\uFEFF'+out.map(l=>l.map(x=>'"'+String(x??'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n'))};
+
+try{const k='bind-<?= state ?>',v=localStorage.getItem(k);if(v){localStorage.removeItem(k);$('pair').value=v;start()}}catch{}
+</script></body></html>
