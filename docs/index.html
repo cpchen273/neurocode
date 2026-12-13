@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>NeuroCode · Stroke review</title><body style="font:18px system-ui;color:#13304c;text-align:center;margin:18vh auto"><h1>NeuroCode</h1><p id="msg">Study access has not opened yet.</p><a hidden id="go">Open review</a><script>
-const url="PASTE_APPROVED_EXEC_URL_HERE";
+const url="https://script.google.com/macros/s/AKfycbzLuj9JpJS5LuKPaX8C14VRYfULY5wIWLNN9HrPVP5tpMlW-4YH_WfaeXZ2M679G0PWyA/exec";
 if(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)){
  document.getElementById("msg").textContent="Opening stroke review…";
  const a=document.getElementById("go");a.hidden=false;a.href=url;location.replace(url)
